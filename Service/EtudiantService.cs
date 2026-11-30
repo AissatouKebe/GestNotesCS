@@ -4,7 +4,7 @@ using GestNotesCS.Dto;
 
 namespace GestNotesCS.Service;
 
-public class EtudiantService : IEtudiantService
+internal class EtudiantService : IEtudiantService
 {
     private readonly IEtudiantRepository _repository;
     private readonly IGenerateurMatricule _generateur;

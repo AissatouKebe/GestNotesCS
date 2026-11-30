@@ -2,7 +2,7 @@ using GestNotesCS.Entity;
 
 namespace GestNotesCS.Service;
 
-public class RegleMoyenneMinimale : IRegleAdmission
+internal class RegleMoyenneMinimale : IRegleAdmission
 {
     private readonly double _seuil;
 

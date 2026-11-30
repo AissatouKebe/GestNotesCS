@@ -1,6 +1,6 @@
 namespace GestNotesCS.Service;
 
-public class GenerateurMatricule : IGenerateurMatricule
+internal class GenerateurMatricule : IGenerateurMatricule
 {
     private int _compteur;
 
