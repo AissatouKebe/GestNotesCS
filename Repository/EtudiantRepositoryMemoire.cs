@@ -2,7 +2,7 @@ using GestNotesCS.Entity;
 
 namespace GestNotesCS.Repository;
 
-public class EtudiantRepositoryMemoire : IEtudiantRepository
+internal class EtudiantRepositoryMemoire : IEtudiantRepository
 {
     private readonly List<Etudiant> _etudiants = new();
 
