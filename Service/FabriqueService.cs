@@ -1,11 +1,11 @@
+using GestNotesCS.Config;
 using GestNotesCS.Repository;
 
 namespace GestNotesCS.Service;
 
 public static class FabriqueService
 {
-    private static readonly Lazy<IGenerateurMatricule> _generateur =
-        new(() => new GenerateurMatricule());
+    private static readonly Lazy<IGenerateurMatricule> _generateur = new(CreerGenerateur);
 
     private static readonly Lazy<IRegleAdmission> _regleAdmission =
         new(() => new RegleMoyenneMinimale(10));
@@ -19,4 +19,10 @@ public static class FabriqueService
     public static IGenerateurMatricule GetGenerateurMatricule() => _generateur.Value;
     public static IRegleAdmission GetRegleAdmission() => _regleAdmission.Value;
     public static IEtudiantService GetEtudiantService() => _etudiantService.Value;
+
+    private static IGenerateurMatricule CreerGenerateur() => ConfigurationApp.Parametres.Persistence switch
+    {
+        ModePersistence.Database => new GenerateurMatriculeSqlServer(ConfigurationApp.Parametres.ConnectionString),
+        _ => new GenerateurMatricule()
+    };
 }

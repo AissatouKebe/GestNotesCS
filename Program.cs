@@ -1,11 +1,15 @@
-﻿using GestNotesCS.Service;
+﻿using GestNotesCS.Config;
+using GestNotesCS.Service;
 using GestNotesCS.View;
 
 IEtudiantService service = FabriqueService.GetEtudiantService();
 
-var demo = service.AjouterEtudiant("Ba", "Amadou");
-foreach (double note in new[] { 10.0, 12.5, 14.0 })
-    service.AjouterNote(demo.Matricule, note);
+if (ConfigurationApp.Parametres.Persistence == ModePersistence.Memory)
+{
+    var demo = service.AjouterEtudiant("Ba", "Amadou");
+    foreach (double note in new[] { 10.0, 12.5, 14.0 })
+        service.AjouterNote(demo.Matricule, note);
+}
 
 try
 {
