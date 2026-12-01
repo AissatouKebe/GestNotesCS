@@ -12,4 +12,7 @@ internal class EtudiantRepositoryMemoire : IEtudiantRepository
         _etudiants.FirstOrDefault(e => e.Matricule.Equals(matricule, StringComparison.OrdinalIgnoreCase));
 
     public IReadOnlyList<Etudiant> GetTous() => _etudiants;
+
+    public void AjouterNote(string matricule, double note) =>
+    GetByMatricule(matricule)?.Notes.Add(note);
 } 

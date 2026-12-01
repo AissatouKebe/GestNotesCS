@@ -38,11 +38,10 @@ internal class EtudiantService : IEtudiantService
         if (note < Etudiant.NoteMin || note > Etudiant.NoteMax)
             throw new ArgumentOutOfRangeException(nameof(note), $"La note doit être comprise entre {Etudiant.NoteMin} et {Etudiant.NoteMax}.");
         
-        Etudiant? etudiant = _repository.GetByMatricule(matricule);
-        if (etudiant is null)
+        if (_repository.GetByMatricule(matricule) is null)
             return false;
 
-        etudiant.Notes.Add(note);
+        _repository.AjouterNote(matricule, note);
         return true;
         
     }
